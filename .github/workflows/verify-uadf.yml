@@ -1,0 +1,29 @@
+name: Verify UADF
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify framework structure and hygiene
+        run: python scripts/verify_framework.py
+
+      - name: Verify adapter parity
+        run: python scripts/sync_adapters.py --check
+
+      - name: Smoke-test project initializer
+        run: |
+          python scripts/init_project.py --root /tmp/uadf-smoke-test --project-name SmokeTest --project-type api-service
+          python /tmp/uadf-smoke-test/scripts/verify_framework.py --root /tmp/uadf-smoke-test

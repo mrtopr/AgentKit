@@ -1,0 +1,59 @@
+{
+  "name": "universal-agentic-development-framework",
+  "shortName": "UADF",
+  "version": "1.0.0",
+  "complexity": "advanced",
+  "automation": "semi-automated",
+  "techStack": "adaptive",
+  "developmentModel": [
+    "Plan",
+    "Implement",
+    "Test",
+    "Review"
+  ],
+  "approvalPolicy": "human-approval-for-critical-actions",
+  "documentationFormat": "markdown-first",
+  "canonicalInstructions": "AGENTS.md",
+  "layers": {
+    "core": "uadf/core",
+    "knowledge": "docs",
+    "skills": ".agents/skills",
+    "workflows": "uadf/workflows",
+    "adapters": [
+      "CLAUDE.md",
+      ".agents/rules",
+      ".opencode",
+      ".claude/skills",
+      "uadf/adapters"
+    ]
+  },
+  "supportedAgents": {
+    "opencode": {
+      "instructions": "AGENTS.md",
+      "skills": ".agents/skills",
+      "config": ".opencode/opencode.json"
+    },
+    "claude-code": {
+      "instructions": "CLAUDE.md",
+      "canonicalRef": "AGENTS.md",
+      "skills": ".claude/skills"
+    },
+    "antigravity": {
+      "instructions": "AGENTS.md",
+      "rules": ".agents/rules",
+      "skills": ".agents/skills"
+    },
+    "codex": {
+      "instructions": "AGENTS.md",
+      "skills": ".agents/skills"
+    }
+  },
+  "supportedProjectTypes": [
+    "web-app",
+    "backend-system",
+    "mobile-app",
+    "desktop-app",
+    "ai-ml-app",
+    "api-service"
+  ]
+}

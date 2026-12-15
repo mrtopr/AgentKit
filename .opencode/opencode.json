@@ -1,0 +1,8 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    "uadf/core/principles.md",
+    "uadf/core/governance.md"
+  ]
+}
