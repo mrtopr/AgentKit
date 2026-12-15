@@ -1,6 +1,7 @@
 {
-  "name": "universal-agentic-development-framework",
-  "shortName": "UADF",
+  "name": "agentkit",
+  "shortName": "AgentKit",
+  "framework": "UADF",
   "version": "1.0.0",
   "complexity": "advanced",
   "automation": "semi-automated",

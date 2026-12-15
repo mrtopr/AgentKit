@@ -24,7 +24,7 @@ def build_zip(root: Path, output_path: Path) -> Path:
                 continue
             if file_path.suffix in EXCLUDED_SUFFIXES:
                 continue
-            zf.write(file_path, arcname=Path("universal-agentic-development-framework") / rel)
+            zf.write(file_path, arcname=Path("AgentKit") / rel)
             count += 1
 
     with zipfile.ZipFile(output_path, "r") as zf:
@@ -38,10 +38,10 @@ def build_zip(root: Path, output_path: Path) -> Path:
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    parser = argparse.ArgumentParser(description="Build UADF distributable ZIP archive.")
+    parser = argparse.ArgumentParser(description="Build AgentKit distributable ZIP archive.")
     parser.add_argument(
         "--output",
-        default=str(repo_root / "dist" / "universal-agentic-development-framework.zip"),
+        default=str(repo_root / "dist" / "agentkit.zip"),
         help="Output ZIP file path.",
     )
     args = parser.parse_args()
